@@ -2,6 +2,10 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
+# CronJob tuning; overridable by values from argo-local (apps/infra/update-ext-ip/values.yaml)
+cronjob:
+  ttlSecondsAfterFinished: 86400
+
 replicaCount: 1
 
 image:
