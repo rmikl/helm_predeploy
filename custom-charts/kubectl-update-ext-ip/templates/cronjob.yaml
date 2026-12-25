@@ -7,6 +7,7 @@ spec:
   schedule: "{{ .Values.cronjob.schedule }}"  # Specify the cron schedule here
   jobTemplate:
     spec:
+      ttlSecondsAfterFinished: {{ .Values.cronjob.ttlSecondsAfterFinished | default 3600 }}
       template:
         spec:
           nodeSelector:
