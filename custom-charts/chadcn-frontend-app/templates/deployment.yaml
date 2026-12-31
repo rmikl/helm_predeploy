@@ -24,6 +24,10 @@ spec:
             value: /app/{{ .Values.gitSync.repoPath }}
           - name: SLEEP_TIME
             value: {{ .Values.gitSync.sleepTime | quote }}
+        {{- with .Values.gitSync.resources }}
+        resources:
+{{ toYaml . | indent 10 }}
+        {{- end }}
         volumeMounts:
           - name: git-volume
             mountPath: /app
@@ -44,6 +48,10 @@ spec:
             mountPath: /app
         ports:
         - containerPort: {{ .Values.frontApp.containerPort }}
+        {{- with .Values.frontApp.resources }}
+        resources:
+{{ toYaml . | indent 10 }}
+        {{- end }}
       volumes:
       - name: git-volume
         emptyDir: {}
